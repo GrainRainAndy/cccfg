@@ -67,15 +67,22 @@ def add(
 ):
     """Create a configuration (interactive, or copy mode)."""
 
-    # Copy mode
-    if from_profile:
+    if not name:
+        name = ui.prompt_text("Name")
         if not name:
-            ui.console.print("Error: Configuration name is required in copy mode.", style="red")
+            ui.console.print("Error: Configuration name is required.", style="red")
             raise typer.Exit(1)
+
+    if config.profile_exists(name):
+        ui.console.print(f"Error: Configuration '{name}' already exists.", style="red")
+        raise typer.Exit(1)
+
+    if from_profile:
         src = config.get_profile(from_profile)
         if src is None:
             ui.console.print(f"Error: Configuration '{from_profile}' not found.", style="red")
             raise typer.Exit(1)
+
         clone_key = key or src["key"]
         clone_url = url or src["url"]
         clone_model = model
@@ -85,25 +92,12 @@ def add(
             if not clone_model:
                 ui.console.print("Error: Model ID is required.", style="red")
                 raise typer.Exit(1)
+
         config.set_profile(name, clone_key, clone_url, clone_model)
         ui.console.print(f"Configuration '{name}' created.")
         if key is None and url is None:
             ui.console.print(f"(Inherited API Key and Base URL from '{from_profile}')")
         return
-
-    # Interactive mode
-    if name and config.profile_exists(name):
-        ui.console.print(f"Error: Configuration '{name}' already exists.", style="red")
-        raise typer.Exit(1)
-
-    if not name:
-        name = ui.prompt_text("Name")
-        if not name:
-            ui.console.print("Error: Configuration name is required.", style="red")
-            raise typer.Exit(1)
-        if config.profile_exists(name):
-            ui.console.print(f"Error: Configuration '{name}' already exists.", style="red")
-            raise typer.Exit(1)
 
     if not key:
         key = ui.prompt_text("API Key")

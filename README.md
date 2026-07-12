@@ -13,16 +13,12 @@ It is designed for Windows PowerShell workflows and keeps your configurations in
 
 ## Install
 
-### Option A: Editable Python install
+### Windows
+
+Following command will register the wrapper of cccfg for your Windows PC, and automatically package the whole project to `cccfg.exe`
 
 ```powershell
-pip install -e .
-```
-
-### Option B: Build standalone EXE
-
-```powershell
-cd D:\GitHub\cccfg
+cd Path\to\cccfg
 .\scripts\build_exe.ps1
 ```
 

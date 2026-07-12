@@ -48,7 +48,7 @@ def prompt_text(message: str, default: str | None = None) -> str:
     """Prompt the user for text input with an optional default value."""
     if default:
         message = f"{message} [default: {default}]"
-    value = console.input(f"{message}: ")
+    value = input(f"{message}: ")
     if not value.strip() and default:
         return default
     return value.strip()
